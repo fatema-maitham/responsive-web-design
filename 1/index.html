@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>freeCodeCamp Survey Form</title>
+    <style>
+        /* ===== Variables & Base ===== */
+        :root {
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --bg: #eef2f7;
+            --card-bg: #fff;
+            --text: #333;
+            --muted: #555;
+            --radius: 8px;
+            --shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            --max-width: 700px;
+            --spacing: 1rem;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding: var(--spacing);
+        }
+
+        /* ===== Container ===== */
+        .container {
+            max-width: var(--max-width);
+            margin: 50px auto;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        h1#title {
+            text-align: center;
+            color: var(--primary-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        p#description {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        /* ===== Labels ===== */
+        label.question-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== Inputs & Selects ===== */
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select,
+        textarea,
+        button#submit {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            margin-bottom: 1.25rem;
+            border-radius: var(--radius);
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        /* ===== Radio & Checkbox Groups ===== */
+        .option-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .option-group p {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .option-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        /* ===== Custom Select Arrow ===== */
+        select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background: var(--card-bg) url("data:image/svg+xml;charset=US-ASCII,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12'><polygon points='0,0 12,0 6,6' fill='%233498db'/></svg>") no-repeat right 12px center;
+            background-size: 12px;
+        }
+
+        /* ===== Submit Button ===== */
+        #submit {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            padding: 0.75rem;
+        }
+
+        #submit:hover {
+            background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1 id="title">freeCodeCamp Survey Form</h1>
+        <p id="description">Thank you for taking the time to help us improve the platform!</p>
+
+        <form id="survey-form">
+
+            <!-- Name -->
+            <label id="name-label" class="question-label" for="name">Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+            <!-- Email -->
+            <label id="email-label" class="question-label" for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            <!-- Age -->
+            <label id="number-label" class="question-label" for="number">Age (optional):</label>
+            <input type="number" id="number" name="age" placeholder="Enter your age" min="10" max="100">
+
+            <!-- Current Role Dropdown -->
+            <label class="question-label" for="dropdown">Which option best describes your current role?</label>
+            <select id="dropdown" name="role" required>
+                <option value="">Select an option</option>
+                <option value="student">Student</option>
+                <option value="full-time-job">Full Time Job</option>
+                <option value="part-time-job">Part Time Job</option>
+                <option value="self-employed">Self Employed</option>
+                <option value="prefer-not-to-say">Prefer not to say</option>
+            </select>
+
+            <!-- Recommendation Radio Buttons -->
+            <div class="option-group">
+                <p>Would you recommend freeCodeCamp to a friend?</p>
+                <label><input type="radio" name="recommend" value="definitely" required> Definitely</label>
+                <label><input type="radio" name="recommend" value="maybe"> Maybe</label>
+                <label><input type="radio" name="recommend" value="not-sure"> Not sure</label>
+            </div>
+
+            <!-- Favorite Feature Dropdown -->
+            <label class="question-label" for="dropdown-feature">What is your favorite feature of freeCodeCamp?</label>
+            <select id="dropdown-feature" name="favorite-feature" required>
+                <option value="">Select an option</option>
+                <option value="curriculum">Curriculum</option>
+                <option value="projects">Projects</option>
+                <option value="community">Community</option>
+                <option value="challenges">Challenges</option>
+            </select>
+
+            <!-- Improvements Checkboxes -->
+            <div class="option-group">
+                <p>What would you like to see improved? (Check all that apply)</p>
+                <label><input type="checkbox" name="improvements" value="front-end-projects"> Front-end Projects</label>
+                <label><input type="checkbox" name="improvements" value="back-end-projects"> Back-end Projects</label>
+                <label><input type="checkbox" name="improvements" value="data-visualization"> Data Visualization</label>
+                <label><input type="checkbox" name="improvements" value="challenges"> Challenges</label>
+                <label><input type="checkbox" name="improvements" value="open-source-community"> Open Source
+                    Community</label>
+                <label><input type="checkbox" name="improvements" value="gitter-help-rooms"> Gitter Help Rooms</label>
+                <label><input type="checkbox" name="improvements" value="videos"> Videos</label>
+                <label><input type="checkbox" name="improvements" value="city-meetups"> City Meetups</label>
+                <label><input type="checkbox" name="improvements" value="wiki"> Wiki</label>
+                <label><input type="checkbox" name="improvements" value="forum"> Forum</label>
+                <label><input type="checkbox" name="improvements" value="additional-courses"> Additional Courses</label>
+            </div>
+
+            <!-- Comments -->
+            <label class="question-label" for="comments">Any comments or suggestions?</label>
+            <textarea id="comments" name="comments" placeholder="Enter your comments here"></textarea>
+
+            <!-- Submit -->
+            <button type="submit" id="submit">Submit</button>
+
+        </form>
+    </div>
+</body>
+
+</html>

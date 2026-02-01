@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playing Cards</title>
+    <style>
+        /* ===== Main container for all playing cards ===== */
+        #playing-cards {
+            display: flex;
+            /* use flexbox for layout */
+            justify-content: center;
+            /* center the cards horizontally */
+            flex-wrap: wrap;
+            /* allow cards to wrap to the next line */
+            gap: 20px;
+            /* space between cards */
+            margin-top: 50px;
+            /* some space from top of page */
+        }
+
+        /* ===== Each individual card ===== */
+        .card {
+            width: 120px;
+            /* card width */
+            height: 180px;
+            /* card height */
+            border: 2px solid #333;
+            /* dark border */
+            border-radius: 10px;
+            /* rounded corners */
+            padding: 10px;
+            /* space inside card */
+            display: flex;
+            /* flexbox for card content */
+            justify-content: space-between;
+            /* space between left, middle, right */
+            background-color: white;
+            /* card background */
+            box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+            /* subtle shadow */
+            font-family: Arial, sans-serif;
+            /* font for text */
+            font-size: 24px;
+            /* default font size */
+        }
+
+        /* ===== Left corner of the card ===== */
+        .left {
+            align-self: flex-start;
+            /* align to top of card */
+        }
+
+        /* ===== Middle part of the card (suit symbol) ===== */
+        .middle {
+            display: flex;
+            /* use flex for middle content */
+            flex-direction: column;
+            /* stack symbols vertically */
+            align-self: center;
+            /* center in card vertically */
+            justify-content: center;
+            /* center children vertically */
+            text-align: center;
+            /* center text horizontally */
+            font-size: 36px;
+            /* make suit bigger */
+        }
+
+        /* ===== Right corner of the card ===== */
+        .right {
+            align-self: flex-end;
+            /* align to bottom of card */
+            transform: rotate(180deg);
+            /* upside down for style */
+        }
+
+        /* ===== Optional: Color suits ===== */
+        .hearts,
+        .diamonds {
+            color: red;
+            /* red for hearts & diamonds */
+        }
+
+        .spades,
+        .clubs {
+            color: black;
+            /* black for spades & clubs */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ===== Main container holding all cards ===== -->
+    <main id="playing-cards">
+        <!-- ===== Card 1: Hearts ===== -->
+        <div class="card">
+            <div class="left hearts">♥</div>
+            <div class="middle hearts">♥</div>
+            <div class="right hearts">♥</div>
+        </div>
+
+        <!-- ===== Card 2: Spades ===== -->
+        <div class="card">
+            <div class="left spades">♠</div>
+            <div class="middle spades">♠</div>
+            <div class="right spades">♠</div>
+        </div>
+
+        <!-- ===== Card 3: Diamonds ===== -->
+        <div class="card">
+            <div class="left diamonds">♦</div>
+            <div class="middle diamonds">♦</div>
+            <div class="right diamonds">♦</div>
+        </div>
+    </main>
+</body>
+
+</html>

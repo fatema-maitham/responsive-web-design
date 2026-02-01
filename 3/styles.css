@@ -1,0 +1,122 @@
+/* Reset box-sizing for all elements to include padding and border in width/height */
+* {
+    box-sizing: border-box;
+}
+
+/* Base styling for body */
+body {
+    font-family: Arial, sans-serif;
+    padding: 1rem;
+}
+
+/* Heading margin */
+h1 {
+    margin: 0 0 1rem;
+}
+
+/* Table layout */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Table header styling with gradient background */
+thead th {
+    padding: 0.75rem;
+    text-align: center;
+    background-image: linear-gradient(180deg, #bfe8ff, #7fd0ff);
+}
+
+/* Table cells padding and center alignment */
+td {
+    padding: 0.75rem;
+    text-align: center;
+}
+
+/* Make all spans behave like inline-blocks */
+span {
+    display: inline-block;
+}
+
+/* Row background gradients based on reading status */
+tr[class="read"] {
+    background-image: linear-gradient(90deg, #b9ffb9, #eaffea);
+}
+
+tr[class="to-read"] {
+    background-image: linear-gradient(90deg, #eeeeee, #dcdcdc);
+}
+
+tr[class="in-progress"] {
+    background-image: linear-gradient(90deg, #ffe4a8, #fff1cf);
+}
+
+/* Status pills: rounded, bold text */
+span[class="status"] {
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+/* Common size and padding for status and rating spans */
+span[class="status"],
+span[class^="rate"] {
+    height: 2rem;
+    width: 7.5rem;
+    padding: 0.4rem 0.75rem;
+    vertical-align: middle;
+}
+
+/* Rating containers should auto-size instead of matching status width */
+span[class^="rate"] {
+    width: auto;
+    padding: 0;
+}
+
+/* Status pill colors for rows marked "to-read" */
+tr[class="to-read"] span[class="status"] {
+    border: 1px solid #b00000;
+    background-image: linear-gradient(180deg, #ff7a7a, #ff3b3b);
+}
+
+/* Status pill colors for rows marked "read" */
+tr[class="read"] span[class="status"] {
+    border: 1px solid #0f7a1f;
+    background-image: linear-gradient(180deg, #7dff8a, #2fe34a);
+}
+
+/* Status pill colors for rows marked "in-progress" */
+tr[class="in-progress"] span[class="status"] {
+    border: 1px solid #a86a00;
+    background-image: linear-gradient(180deg, #ffd27a, #ffb53b);
+}
+
+/* Individual rating dots inside rating spans */
+span[class^="rate"]>span {
+    border: 1px solid #888;
+    /* Dot border */
+    border-radius: 50%;
+    /* Make dot circular */
+    margin: 0 4px 0 0;
+    /* Space between dots */
+    height: 18px;
+    /* Dot height */
+    width: 18px;
+    /* Dot width */
+    background-color: #ffffff;
+    /* Dot background */
+}
+
+/* First dot highlighted for rating "one" */
+span[class~="one"]>span:first-child {
+    background-image: linear-gradient(180deg, #ffe680, #ffcc00);
+}
+
+/* First two dots highlighted for rating "two" */
+span[class~="two"]>span:nth-child(-n + 2) {
+    background-image: linear-gradient(180deg, #ffe680, #ffcc00);
+}
+
+/* All dots highlighted for rating "three" */
+span[class~="three"] span {
+    background-image: linear-gradient(180deg, #ffe680, #ffcc00);
+}

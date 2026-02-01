@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts for popping headers -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav id="navbar">
+        <header>JavaScript Docs</header>
+        <a class="nav-link" href="#Introduction_to_JavaScript">Introduction to JavaScript</a>
+        <a class="nav-link" href="#Variables_and_Constants">Variables and Constants</a>
+        <a class="nav-link" href="#Data_Types">Data Types</a>
+        <a class="nav-link" href="#Functions">Functions</a>
+        <a class="nav-link" href="#Control_Flow">Control Flow</a>
+        <a class="nav-link" href="#DOM_Manipulation">DOM Manipulation</a>
+        <a class="nav-link" href="#Events">Events</a>
+        <a class="nav-link" href="#ES6_Features">ES6 Features</a>
+        <a class="nav-link" href="#Asynchronous_JS">Asynchronous JS</a>
+        <a class="nav-link" href="#Objects_and_Arrays">Objects and Arrays</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-doc">
+        <section class="main-section" id="Introduction_to_JavaScript">
+            <header>Introduction to JavaScript</header>
+            <p>JavaScript is a versatile programming language primarily used to create dynamic web content.</p>
+            <p>It runs in all modern browsers and allows interaction with HTML and CSS.</p>
+            <p>JS supports functional, object-oriented, and event-driven programming styles.</p>
+            <p>It can be included using the <code>&lt;script&gt;</code> tag or external JS files.</p>
+            <p>It is essential for interactive web apps like games, forms, and dashboards.</p>
+            <ul>
+                <li>Client-side programming</li>
+                <li>Server-side programming (Node.js)</li>
+                <li>Full-stack development</li>
+            </ul>
+            <code>console.log("Welcome to JavaScript!");</code>
+        </section>
+
+        <section class="main-section" id="Variables_and_Constants">
+            <header>Variables and Constants</header>
+            <p>Variables store data values. Constants are immutable after assignment.</p>
+            <ul>
+                <li><code>var</code> - function-scoped variable</li>
+                <li><code>let</code> - block-scoped variable</li>
+                <li><code>const</code> - block-scoped constant</li>
+            </ul>
+            <p>Use <code>let</code> for data that changes, <code>const</code> for fixed values.</p>
+            <p>Variables can hold numbers, strings, booleans, arrays, objects, and more.</p>
+            <code>let age = 30;</code>
+            <code>const pi = 3.1416;</code>
+            <p>Always declare variables to avoid creating global variables accidentally.</p>
+        </section>
+
+        <section class="main-section" id="Data_Types">
+            <header>Data Types</header>
+            <p>JavaScript has primitive and non-primitive data types.</p>
+            <ul>
+                <li>Primitive: Number, String, Boolean, Null, Undefined, Symbol, BigInt</li>
+                <li>Non-primitive: Object, Array, Function</li>
+            </ul>
+            <p>Dynamic typing allows variables to hold different types at runtime.</p>
+            <code>let name = "Alice";</code>
+            <code>let isActive = true;</code>
+            <p>Type checking can be done using <code>typeof</code>.</p>
+            <code>console.log(typeof name); // string</code>
+        </section>
+
+        <section class="main-section" id="Functions">
+            <header>Functions</header>
+            <p>Functions encapsulate reusable logic in JavaScript.</p>
+            <ul>
+                <li>Function Declaration</li>
+                <li>Function Expression</li>
+                <li>Arrow Functions</li>
+            </ul>
+            <p>Functions can take parameters and return values.</p>
+            <code>function greet(name){ return `Hello ${name}`; }</code>
+            <code>const sum = (a,b) => a + b;</code>
+            <p>Functions are first-class objects and can be passed as arguments.</p>
+        </section>
+
+        <section class="main-section" id="Control_Flow">
+            <header>Control Flow</header>
+            <p>Control flow statements determine the execution path of a program.</p>
+            <ul>
+                <li>Conditional: <code>if / else / switch</code></li>
+                <li>Loops: <code>for</code>, <code>while</code>, <code>for...of</code></li>
+            </ul>
+            <p>Loops allow repeated execution until a condition is met.</p>
+            <p>Break and continue control loop behavior.</p>
+            <code>for(let i=0; i<5; i++){ console.log(i); }</code>
+            <code>if(age >= 18){ console.log("Adult"); }</code>
+        </section>
+
+        <section class="main-section" id="DOM_Manipulation">
+            <header>DOM Manipulation</header>
+            <p>The Document Object Model (DOM) represents HTML as a tree of objects.</p>
+            <ul>
+                <li>Access elements: <code>getElementById()</code>, <code>querySelector()</code></li>
+                <li>Modify content: <code>innerHTML</code>, <code>textContent</code></li>
+                <li>Change style: <code>element.style</code></li>
+            </ul>
+            <p>You can dynamically create, remove, or modify HTML elements.</p>
+            <code>document.getElementById("title").textContent = "Hello!";</code>
+        </section>
+
+        <section class="main-section" id="Events">
+            <header>Events</header>
+            <p>Events handle user interactions like clicks, keypresses, and form submissions.</p>
+            <ul>
+                <li>Event types: <code>click</code>, <code>submit</code>, <code>keydown</code></li>
+                <li>Add events: <code>addEventListener()</code></li>
+            </ul>
+            <p>Event listeners execute callback functions when events occur.</p>
+            <code>button.addEventListener("click", () => alert("Clicked!"));</code>
+            <p>Events can bubble or be captured for advanced control.</p>
+        </section>
+
+        <section class="main-section" id="ES6_Features">
+            <header>ES6 Features</header>
+            <p>ES6 introduced modern syntax and features for JavaScript.</p>
+            <ul>
+                <li>Arrow functions</li>
+                <li>Template literals</li>
+                <li>Destructuring</li>
+                <li>Spread/rest operators</li>
+                <li>Modules: <code>export / import</code></li>
+            </ul>
+            <code>const greet = name => `Hello ${name}`;</code>
+            <code>let [a,b] = [1,2];</code>
+        </section>
+
+        <section class="main-section" id="Asynchronous_JS">
+            <header>Asynchronous JS</header>
+            <p>Asynchronous programming allows code to run without blocking execution.</p>
+            <ul>
+                <li>Callbacks</li>
+                <li>Promises</li>
+                <li>Async/Await</li>
+            </ul>
+            <p>It is essential for network requests, timers, and reading files.</p>
+            <code>fetch(url).then(res => res.json()).then(data => console.log(data));</code>
+            <code>async function getData(){ const res = await fetch(url); }</code>
+        </section>
+
+        <section class="main-section" id="Objects_and_Arrays">
+            <header>Objects and Arrays</header>
+            <p>Objects store key-value pairs. Arrays store ordered lists of values.</p>
+            <ul>
+                <li>Objects: {name: "Alice", age: 25}</li>
+                <li>Arrays: [1, 2, 3, 4, 5]</li>
+                <li>Access: <code>obj.key</code>, <code>arr[0]</code></li>
+            </ul>
+            <p>Objects and arrays are used to organize and manage complex data.</p>
+            <code>let user = {name: "Alice", age: 25};</code>
+            <code>let numbers = [1, 2, 3];</code>
+        </section>
+    </main>
+
+    <!-- Smooth Scrolling Script -->
+    <script>
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+
+</html>
